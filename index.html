@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIW16 · Hanoi 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a scientific gathering in Hanoi; warm, confident, precise
+   IDEA: a lacquer-painting poster of Hoan Kiem Lake, where a binary's waves ripple across the water
+   PICTURE: panoramic lake scene: Huc bridge, Turtle Tower, orbiting black holes, gravitational-wave rings
+   COLOUR and TYPE: Hanoi wall ochre ground, lacquer red-brown ink, vermilion accent; Be Vietnam Pro
+   LAYOUT: full-bleed ochre hero with title and countdown over the panorama, then calm white bands */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf8,#160a08);--ink:light-dark(#2b0d09,#f6e9dc);--soft:light-dark(#6b4a40,#c9b3a6);
+--ochre:light-dark(#f2c230,#3a1a10);--ochre2:light-dark(#f7d669,#4a2414);--lac:light-dark(#3a0f0a,#0e0504);
+--ver:light-dark(#c8321c,#ff7a4f);--gold:light-dark(#c99a2e,#e8b84a);--line:light-dark(#ecdcc6,#3a2420);--card:light-dark(#fff,#1f100d);
+--heroInk:light-dark(#2b0d09,#f9e7c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:18px}
+h3{font-size:19px;font-weight:600}
+a{color:var(--ver)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.alt{background:light-dark(#fbf3e4,#1c0e0b)}
+.lead{font-size:17px;max-width:68ch;color:var(--soft)}
+nav{position:sticky;top:0;z-index:10;background:var(--lac);color:#f9e7c6}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
+nav b{font-weight:800;letter-spacing:.02em;flex:none}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav .scroll a{flex:none;color:#f3d9b0;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav .scroll a:hover,nav .scroll a:focus-visible{background:#ffffff1a;outline:none}
+.hero{background:var(--ochre);color:var(--heroInk);position:relative}
+.hero .top{padding:clamp(32px,5vw,64px) max(5vw,16px) 8px}
+.kick{font-size:17px;font-weight:600;color:var(--ver)}
+.hero h1{font-size:clamp(36px,6.4vw,76px);font-weight:800;line-height:1.02;margin:8px 0 16px;max-width:14ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:19px;font-weight:600;margin-bottom:22px}
+.meta span{white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 inherit;text-decoration:none;border:2px solid var(--heroInk);color:var(--heroInk);background:transparent;cursor:pointer}
+.btn.solid{background:var(--lac);border-color:var(--lac);color:#f9e7c6}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:3px solid var(--ver);outline-offset:2px}
+.count{display:flex;gap:14px}
+.count div{text-align:center}
+.count b{display:block;font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.count small{font-size:13px;color:var(--soft)}
+.scene{display:block;width:100%;height:clamp(200px,30vw,340px)}
+.ring{fill:none;stroke:var(--gold);transform-origin:600px 96px;animation:ring 6s linear infinite;opacity:0}
+.orb{transform-origin:600px 96px;animation:spin 7s linear infinite}
+.rip{fill:none;stroke:var(--gold);stroke-width:1.4}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ring{0%{transform:scale(.2);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.ring,.orb{animation:none}.ring{opacity:.35}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card p{margin:8px 0 0;color:var(--soft);font-size:15.5px}
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+.hist{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.hist li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hist b{font-variant-numeric:tabular-nums}
+.hist .now{color:var(--ver);font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--lac);color:#f9e7c6;border-color:var(--lac)}
+.sched{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.sched li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sched time{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sched .k{font-size:13px;font-weight:600;color:var(--ver)}
+.sched .brk time,.sched .brk h3{color:var(--soft);font-weight:500}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.dates{list-style:none;padding:0;margin:0;display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border-top:2px solid var(--ink)}
+.dates li{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.dates b{display:block;font-size:24px;font-weight:800;white-space:nowrap}
+.dates .main b{color:var(--ver)}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px inherit;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.f2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.ok{display:none;background:light-dark(#fdf0d0,#2b1810);border:1px solid var(--gold);border-radius:12px;padding:16px}
+.ok.show{display:block}
+.facts{list-style:none;padding:0;margin:0}
+.facts li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts b{font-weight:600}
+footer{background:var(--lac);color:#e9cfae;padding:40px max(5vw,16px);font-size:15px}
+footer a{color:#f7d669}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav b{display:none}.sched li{grid-template-columns:5.2em minmax(0,1fr);gap:10px}.sched time{font-size:17px}.facts li{grid-template-columns:minmax(0,1fr);gap:2px}.meta{font-size:17px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><b>KIW16</b><div class="scroll">
+<a href="#about">About</a><a href="#topics">Topics</a><a href="#programme">Programme</a><a href="#dates">Dates</a><a href="#register">Registration</a><a href="#venue">Venue &amp; travel</a><a href="#history">Past workshops</a></div></div></nav>
+
+<header class="hero">
+<div class="wrap top">
+<div class="kick">First announcement</div>
+<h1>The 16th KAGRA International Workshop</h1>
+<div class="meta"><span>25–27 May 2027</span><span>Hanoi, Vietnam</span></div>
+<div class="row">
+<a class="btn solid" href="#register">Pre-register</a>
+<a class="btn" href="#programme">See the programme</a>
+<div class="count" id="count" aria-label="Countdown to the opening session"></div>
+</div>
+</div>
+<svg class="scene" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Hoan Kiem Lake with the red Huc bridge and Turtle Tower, under a pair of orbiting black holes sending gravitational-wave ripples across the water">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ochre)"/><stop offset="1" stop-color="var(--ochre2)"/></linearGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1a10"/><stop offset="1" stop-color="var(--lac)"/></linearGradient>
+<radialGradient id="bh" cx=".35" cy=".35"><stop offset="0" stop-color="#6b2a1c"/><stop offset=".7" stop-color="#1a0604"/></radialGradient>
+</defs>
+<rect width="1200" height="236" fill="url(#sky)"/>
+<g id="rings"><circle class="ring" cx="600" cy="96" r="30" stroke-width="2"/><circle class="ring" cx="600" cy="96" r="30" stroke-width="2" style="animation-delay:-2s"/><circle class="ring" cx="600" cy="96" r="30" stroke-width="2" style="animation-delay:-4s"/></g>
+<g class="orb"><circle cx="572" cy="96" r="16" fill="url(#bh)" stroke="var(--gold)" stroke-width="2"/><circle cx="632" cy="96" r="12" fill="url(#bh)" stroke="var(--gold)" stroke-width="2"/></g>
+<!-- far shore trees -->
+<path d="M0 236 V214 q20-16 40-4 q14-18 34-6 q18-14 40 0 q20-18 42-2 q16-12 36 2 q24-16 44 0 q18-10 36 2 q22-14 40 0 q16-16 38 0 q20-8 36 4 q18-14 40-2 q22-16 44 0 q16-10 34 2 q20-14 40 0 q18-16 38 0 q22-10 42 2 q18-12 36 0 q20-16 40-2 q18-10 36 2 q22-14 42 0 q16-12 36 0 q22-14 40 2 q18-10 36 0 q20-16 42 0 q16-8 34 4 q20-14 40 0 q18-12 36 0 q22-14 44 0 V236Z" fill="#7a3a1a" opacity=".55"/>
+<rect y="236" width="1200" height="104" fill="url(#lake)"/>
+<!-- Huc bridge -->
+<g fill="none" stroke="var(--ver)" stroke-linecap="round">
+<path d="M60 248 Q220 170 380 248" stroke-width="9"/>
+<path d="M60 248 Q220 300 380 248" stroke-width="5" opacity=".35"/>
+<g stroke-width="3">
+<line x1="110" y1="222" x2="110" y2="246"/><line x1="160" y1="206" x2="160" y2="240"/><line x1="220" y1="200" x2="220" y2="236"/><line x1="280" y1="206" x2="280" y2="240"/><line x1="330" y1="222" x2="330" y2="246"/></g>
+</g>
+<!-- ripples across the lake -->
+<g id="rip"></g>
+<!-- Turtle Tower -->
+<g transform="translate(860 0)">
+<ellipse cx="0" cy="246" rx="74" ry="9" fill="#2c4a2a"/>
+<path d="M-60 244 q8-22 26-16 q10-18 24-6 v24Z M60 244 q-8-22-26-16 q-10-18-24-6 v24Z" fill="#3b5a33"/>
+<rect x="-30" y="204" width="60" height="40" fill="#e9dcc4"/><path d="M-12 244v-16a12 12 0 0 1 24 0v16Z" fill="#3a0f0a"/>
+<path d="M-38 206 h76 l-8-8 h-60Z" fill="#7a3a1a"/>
+<rect x="-22" y="176" width="44" height="22" fill="#e9dcc4"/><path d="M-6 198v-8a6 6 0 0 1 12 0v8Z" fill="#3a0f0a"/>
+<path d="M-30 178 h60 l-7-7 h-46Z" fill="#7a3a1a"/>
+<rect x="-14" y="154" width="28" height="17" fill="#e9dcc4"/><circle cx="0" cy="162" r="4" fill="#3a0f0a"/>
+<path d="M-22 156 h44 q-10-14-22-16 q-12 2-22 16Z" fill="#7a3a1a"/>
+<line x1="0" y1="140" x2="0" y2="130" stroke="#7a3a1a" stroke-width="3"/>
+<g opacity=".28" transform="translate(0 492) scale(1 -1)"><rect x="-30" y="204" width="60" height="40" fill="#e9dcc4"/><rect x="-22" y="176" width="44" height="22" fill="#e9dcc4"/><rect x="-14" y="154" width="28" height="17" fill="#e9dcc4"/></g>
+</g>
+<!-- chirp along the shore -->
+<path id="chirp" fill="none" stroke="var(--gold)" stroke-width="2" opacity=".9"/>
+</svg>
+</header>
+
+<main>
+<section class="band" id="about"><div class="wrap two">
+<div>
+<h2>Gravitational-wave science, gathered in Hanoi</h2>
+<p class="lead">The KAGRA International Workshop (KIW) brings together the KAGRA collaboration and the wider gravitational-wave community to share progress on the detector, observing runs, data analysis and astrophysics. For its 16th edition, KIW comes to Vietnam for the first time.</p>
+<p>The main theme centres on KAGRA, the underground, cryogenic interferometer in Kamioka, Japan, and extends to all related fields: other gravitational-wave observatories, gravitational-wave astrophysics and cosmology, multi-messenger astronomy and future detectors. Everyone interested in contributing to KAGRA and to gravitational-wave science is welcome, from students to senior researchers.</p>
+<p>Over three days the programme combines invited reviews, contributed talks and a poster session, with time set aside for collaboration discussions and for building links with the growing physics and astronomy community in Southeast Asia.</p>
+</div>
+<div class="card">
+<h3>At a glance</h3>
+<ul class="facts">
+<li><b>Dates</b><span>Tuesday 25 – Thursday 27 May 2027</span></li>
+<li><b>City</b><span>Hanoi, Vietnam</span></li>
+<li><b>Venue</b><span>To be announced</span></li>
+<li><b>Format</b><span>In person; talks, posters, discussions</span></li>
+<li><b>Language</b><span>English</span></li>
+<li><b>Time zone</b><span>Indochina Time (UTC+7)</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="band alt" id="topics"><div class="wrap">
+<h2>Scientific topics</h2>
+<p class="lead">Contributions are invited across the following areas.</p>
+<div class="grid" id="topicGrid"></div>
+</div></section>
+
+<section class="band" id="programme"><div class="wrap">
+<h2>Programme</h2>
+<div class="tabs" role="tablist" id="tabs"></div>
+<ol class="sched" id="sched"></ol>
+<p class="note">Tentative outline. Session times, speakers and the full timetable will be posted once abstracts have been reviewed.</p>
+</div></section>
+
+<section class="band alt" id="dates"><div class="wrap">
+<h2>Important dates</h2>
+<ul class="dates" id="dateList"></ul>
+<p class="note">Planned schedule, to be confirmed. Exact deadlines will be announced with the second circular.</p>
+</div></section>
+
+<section class="band" id="register"><div class="wrap two">
+<div>
+<h2>Registration and abstracts</h2>
+<p class="lead">Full registration and abstract submission will open in early 2027. Pre-register now to receive the second circular and deadline reminders.</p>
+<p>Registration fees, including any reduced rate for students and early-career researchers, will be published with the second circular. Both oral and poster contributions are welcome; the scientific committee will allocate talk slots based on submitted abstracts.</p>
+<p>Questions about registration or visa letters can be sent to the organisers; contact details will be listed here shortly.</p>
+</div>
+<div class="card">
+<form id="pre" novalidate>
+<div class="f2">
+<label>Full name<input id="fName" name="name" required autocomplete="name"></label>
+<label>Email<input id="fEmail" name="email" type="email" required autocomplete="email"></label>
+</div>
+<div class="f2">
+<label>Affiliation<input id="fAff" name="aff" required autocomplete="organization"></label>
+<label>Country<input id="fCountry" name="country" autocomplete="country-name"></label>
+</div>
+<label>I plan to present
+<select id="fType" name="type"><option>Oral talk</option><option>Poster</option><option>Not presenting</option></select></label>
+<label>Tentative title (optional)<textarea id="fTitle" name="title"></textarea></label>
+<button class="btn solid" type="submit" style="justify-self:start">Save my details</button>
+<p class="note" id="err" role="alert" style="margin:0;color:var(--ver)"></p>
+<div class="ok" id="ok" role="status"></div>
+</form>
+</div>
+</div></section>
+
+<section class="band alt" id="venue"><div class="wrap two">
+<div>
+<h2>Hanoi in late May</h2>
+<p class="lead">Vietnam's capital sits on the Red River, its old quarter wrapped around Hoan Kiem Lake. The workshop venue will be announced together with recommended hotels within walking or short taxi distance.</p>
+<p>Late May is the start of the hot, humid season: expect daytime temperatures in the low to mid 30s °C and occasional afternoon thunderstorms. Light clothing and an umbrella are useful; meeting rooms will be air-conditioned.</p>
+</div>
+<div class="card">
+<h3>Travel notes</h3>
+<ul class="facts">
+<li><b>Airport</b><span>Noi Bai International (HAN), about 45–60 minutes from the city centre by taxi or ride-hailing</span></li>
+<li><b>Visa</b><span>Most visitors need a visa; Vietnam's official e-visa portal is <a href="https://evisa.gov.vn">evisa.gov.vn</a>. Invitation letters will be available on request.</span></li>
+<li><b>Currency</b><span>Vietnamese đồng (VND); cards are widely accepted in hotels, cash is handy for street food</span></li>
+<li><b>Getting around</b><span>Taxis and ride-hailing apps are inexpensive; the old quarter is best on foot</span></li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="history"><div class="wrap two">
+<div>
+<h2>A workshop that travels</h2>
+<p class="lead">KIW began in 2016, replacing bilateral meetings between Japan and partner countries to promote broader international collaboration on KAGRA. It has since been hosted across East Asia and Europe.</p>
+<p>Earlier editions and their materials are listed on the <a href="https://gwwiki.icrr.u-tokyo.ac.jp/JGWwiki/KAGRA/Meeting/KIW">KAGRA wiki</a>.</p>
+</div>
+<ol class="hist" id="hist"></ol>
+</div></section>
+</main>
+
+<footer><div class="wrap two">
+<div><b style="color:#f9e7c6;font-size:18px">16th KAGRA International Workshop</b><br>25–27 May 2027 · Hanoi, Vietnam</div>
+<div>Scientific and local organising committees to be announced.<br>About KAGRA: <a href="https://gwcenter.icrr.u-tokyo.ac.jp/en/">gwcenter.icrr.u-tokyo.ac.jp</a></div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const topics=[
+["KAGRA detector status","Commissioning, sensitivity progress and plans for upcoming observing runs."],
+["Cryogenics and underground operation","Sapphire test masses, cryogenic payloads, seismic and Newtonian noise."],
+["Detector characterisation","Noise hunting, glitches, calibration and data quality."],
+["Data analysis","Searches for compact binaries, bursts, continuous waves and stochastic backgrounds."],
+["Astrophysics and cosmology","Source populations, tests of general relativity, Hubble constant and more."],
+["Multi-messenger astronomy","Electromagnetic and neutrino follow-up, alerts and low-latency pipelines."],
+["Future detectors","KAGRA upgrades, Einstein Telescope, Cosmic Explorer, LIGO-India and space missions."],
+["Outreach and community","Growing gravitational-wave research in Southeast Asia, training and education."]];
+document.getElementById('topicGrid').innerHTML=topics.map(([t,d])=>`<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+
+const days=[
+{id:"d1",label:"Tue 25 May",items:[
+["08:00","Registration and coffee","",1],["08:45","Opening and welcome","Plenary"],["09:15","KAGRA status and observing plans","Plenary"],["10:30","Coffee break","",1],["11:00","Global detector network","Plenary"],["12:30","Lunch","",1],["14:00","Detector characterisation and calibration","Parallel"],["15:30","Coffee break","",1],["16:00","Instrument science: cryogenics and suspensions","Parallel"],["18:30","Welcome reception","Social"]]},
+{id:"d2",label:"Wed 26 May",items:[
+["09:00","Compact binary searches and results","Plenary"],["10:30","Coffee break","",1],["11:00","Bursts, continuous waves and stochastic backgrounds","Plenary"],["12:30","Lunch","",1],["14:00","Poster session","Posters"],["15:30","Multi-messenger astronomy","Plenary"],["17:00","Collaboration discussion","Discussion"],["19:00","Workshop dinner","Social"]]},
+{id:"d3",label:"Thu 27 May",items:[
+["09:00","Astrophysics, cosmology and tests of gravity","Plenary"],["10:30","Coffee break","",1],["11:00","Future detectors and KAGRA upgrades","Plenary"],["12:30","Lunch","",1],["14:00","Gravitational-wave research in Southeast Asia","Plenary"],["15:30","Summary and closing","Plenary"]]}];
+const tabs=document.getElementById('tabs'),sched=document.getElementById('sched');
+tabs.innerHTML=days.map((d,i)=>`<button class="tab" role="tab" id="tab-${d.id}" aria-selected="${i===0}" data-i="${i}">${esc(d.label)}</button>`).join('');
+const show=i=>{
+  sched.innerHTML=days[i].items.map(([t,h,k,b])=>`<li class="${b?'brk':''}"><time>${esc(t)}</time><div>${k?`<div class="k">${esc(k)}</div>`:''}<h3>${esc(h)}</h3></div></li>`).join('');
+  tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.i===i)));
+  try{localStorage.setItem('kiw16day',i)}catch(e){}
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const cur=+tabs.querySelector('[aria-selected=true]').dataset.i;const n=(cur+(e.key==='ArrowRight'?1:2))%3;show(n);tabs.children[n].focus()});
+let saved=0;try{saved=+localStorage.getItem('kiw16day')||0}catch(e){}
+show(saved>=0&&saved<3?saved:0);
+
+const dates=[["December 2026","First announcement"],["February 2027","Registration and abstract submission open"],["April 2027","Abstract deadline"],["Early May 2027","Registration closes"],["25–27 May 2027","Workshop in Hanoi",1]];
+document.getElementById('dateList').innerHTML=dates.map(([d,t,m])=>`<li class="${m?'main':''}"><b>${esc(d)}</b>${esc(t)}</li>`).join('');
+
+const hist=[["KIW1","2016","KISTI, Daejeon, Korea"],["KIW2","2016","Beijing, China"],["KIW3","2017","Taipei, Taiwan"],["KIW4","2018","Ewha Womans University, Seoul, Korea"],["KIW5","2019","Perugia, Italy"],["KIW8","2021","Online, hosted by KASI, Korea"],["KIW9","2022","Online"],["KIW10","2023","National Tsing Hua University, Hsinchu, Taiwan"],["KIW11","2024","National Museum of Natural Science, Taichung, Taiwan"],["KIW16","2027","Hanoi, Vietnam",1]];
+document.getElementById('hist').innerHTML=hist.map(([n,y,p,c])=>`<li><b>${esc(y)}</b><span class="${c?'now':''}">${esc(n)} · ${esc(p)}</span></li>`).join('');
+
+/* lake ripples and chirp */
+const NS='http://www.w3.org/2000/svg';
+const rip=document.getElementById('rip');
+for(let k=1;k<=6;k++){const e=document.createElementNS(NS,'ellipse');e.setAttribute('class','rip');e.setAttribute('cx',600);e.setAttribute('cy',262);e.setAttribute('rx',40*k*1.35);e.setAttribute('ry',6*k);e.setAttribute('opacity',(1-k/7).toFixed(2));rip.appendChild(e)}
+let d='';for(let x=0;x<=1200;x+=3){const t=x/1200;const f=4+60*t**4;const a=4+14*t**3;const y=318+a*Math.sin(2*Math.PI*f*t*2.2)*(t>.97?Math.max(0,1-(t-.97)*40):1);d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+document.getElementById('chirp').setAttribute('d',d);
+
+/* countdown to 08:45 Hanoi time, 25 May 2027 */
+const target=Date.parse('2027-05-25T08:45:00+07:00'),cEl=document.getElementById('count');
+const tick=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));
+  if(!s){cEl.innerHTML='<div><b>Now</b><small>in session</small></div>';return}
+  const p=[[Math.floor(s/86400),'days'],[Math.floor(s%86400/3600),'hours'],[Math.floor(s%3600/60),'min']];
+  cEl.innerHTML=p.map(([v,l])=>`<div><b>${v}</b><small>${l}</small></div>`).join('')};
+tick();const timer=setInterval(tick,30000);
+
+/* pre-registration */
+const form=document.getElementById('pre'),ok=document.getElementById('ok'),err=document.getElementById('err');
+try{const dft=JSON.parse(localStorage.getItem('kiw16pre')||'{}');for(const k in dft){if(form.elements[k])form.elements[k].value=dft[k]}}catch(e){}
+form.addEventListener('input',()=>{try{const o={};for(const el of form.elements){if(el.name)o[el.name]=el.value}localStorage.setItem('kiw16pre',JSON.stringify(o))}catch(e){}});
+form.addEventListener('submit',e=>{e.preventDefault();
+  const n=form.elements.name.value.trim(),m=form.elements.email.value.trim(),a=form.elements.aff.value.trim();
+  if(!n||!a||!/^\S+@\S+\.\S+$/.test(m)){err.textContent='Please fill in your name, affiliation and a valid email address.';ok.classList.remove('show');return}
+  err.textContent='';
+  ok.innerHTML=`<b>Thank you, ${esc(n)}.</b><br>Your details are saved in this browser only. This page cannot send them yet; please register through the official system once it opens in early 2027.`;
+  ok.classList.add('show')});
+}
+</script>
+</body>
+</html>
